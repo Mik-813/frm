@@ -1,0 +1,9 @@
+[submodule "caddy-reverse-proxy"]
+	path = caddy-reverse-proxy
+	url = https://github.com/Mik-813/caddy-reverse-proxy.git
+[submodule "fitness-api"]
+	path = fitness-api
+	url = https://github.com/Mik-813/fitness-api.git
+[submodule "fitness-web"]
+	path = fitness-web
+	url = https://github.com/Mik-813/fitness-web.git

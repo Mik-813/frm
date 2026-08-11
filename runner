@@ -1,0 +1,82 @@
+#!/bin/sh
+
+set -e
+
+PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+ensure_exec() {
+  for script in "$PROJECT_DIR/caddy-reverse-proxy/runner" \
+    "$PROJECT_DIR/fitness-web/runner" \
+    "$PROJECT_DIR/fitness-api/run"; do
+    if [ -f "$script" ]; then
+      chmod +x "$script"
+    fi
+  done
+}
+
+help() {
+  printf "Runner options:\n"
+  printf "dev\t- (re)initialize development environment\n"
+  printf "prod\t- (re)initialize production environment\n"
+  printf "stop\t- shut down an environment\n"
+  printf "destroy\t- remove environment\n"
+  printf "help\t\t- show this message\n"
+}
+
+copy_env() {
+  for dir in caddy-reverse-proxy fitness-web exercisedb-api fitness-api/project fitness-api/dependencies; do
+    cp .env "$dir/"
+  done
+}
+
+stop() {
+  (cd caddy-reverse-proxy && ./runner stop)
+  (cd fitness-web && ./runner stop)
+  (cd exercisedb-api && docker compose down)
+  (cd fitness-api/dependencies && docker compose down)
+}
+
+destroy() {
+  (cd caddy-reverse-proxy && ./runner destroy)
+  (cd fitness-web && ./runner destroy)
+  (cd exercisedb-api && docker compose down)
+  (cd fitness-api/dependencies && docker compose down)
+}
+
+dev() {
+  stop
+
+  cp .env.dev .env
+  copy_env
+
+  (cd caddy-reverse-proxy && ./runner dev)
+  (cd fitness-web && ./runner dev)
+  (cd exercisedb-api && docker compose up -d --build --remove-orphans)
+  (cd fitness-api && ./run)
+}
+
+prod() {
+  stop
+
+  cp .env.prod .env
+  copy_env
+
+  (cd caddy-reverse-proxy && ./runner prod)
+  (cd fitness-web && ./runner prod)
+  (cd exercisedb-api && docker compose up -d --build --remove-orphans)
+  (cd fitness-api && ./run prod)
+}
+
+ensure_exec
+
+case "$1" in
+  (dev) dev;;
+  (prod) prod;;
+  (stop) stop;;
+  (destroy) destroy;;
+  (*) help;;
+esac
+
+printf "\nReady.\n"
+
+exit 0
