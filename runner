@@ -20,7 +20,7 @@ help() {
   printf "prod\t- (re)initialize production environment\n"
   printf "stop\t- shut down an environment\n"
   printf "destroy\t- remove environment\n"
-  printf "help\t\t- show this message\n"
+  printf "help\t show this message\n"
 }
 
 copy_env() {
