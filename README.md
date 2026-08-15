@@ -8,7 +8,7 @@
 **Fitness routine manager (FRM)** is an open-source web application that helps you with your bodybuilding journey by:
 - Letting you save your custom products and their parameters
 - Letting you define, what those parameters are
-- Giving you 1500 animated excersizes for free, thanks to [ExerciseDB API v1](https://exercisedb.dev/)
+- Giving you 1500 animated exercises for free, thanks to [ExerciseDB API v1](https://exercisedb.dev/)
 - Tracking your progress and personal records
 - Providing an intuitive, modern UI/UX
 
